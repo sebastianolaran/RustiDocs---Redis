@@ -1,0 +1,20 @@
+FROM rust:latest AS builder
+
+WORKDIR /app
+
+COPY ia-service ./ia-service
+COPY shared ./shared
+COPY cliente-ia ./cliente-ia
+
+WORKDIR /app/ia-service
+RUN cargo build --release --bin ia-service
+
+FROM debian:bookworm-slim
+
+WORKDIR /app
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/ia-service/target/release/ia-service .
+COPY redis-node/config-docker/redis.conf /app/redis-node/config/redis.conf
+
+CMD ["./ia-service"]

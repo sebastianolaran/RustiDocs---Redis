@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = [
+    "shared",
+    "redis-node",
+    "control-persistence-service",
+    "ia-service",
+    "front",
+    "logger",
+    "cliente-ia",
+]
+

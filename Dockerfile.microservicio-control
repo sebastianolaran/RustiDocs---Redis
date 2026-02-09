@@ -1,0 +1,19 @@
+FROM rust:latest AS builder
+
+WORKDIR /app
+
+COPY control-persistence-service ./control-persistence-service
+COPY shared ./shared
+
+WORKDIR /app/control-persistence-service
+RUN cargo build --release --bin control-persistence-service
+
+FROM debian:bookworm-slim
+
+WORKDIR /app
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/control-persistence-service/target/release/control-persistence-service .
+COPY redis-node/config-docker/redis.conf /app/redis-node/config/redis.conf
+
+CMD ["./control-persistence-service"]

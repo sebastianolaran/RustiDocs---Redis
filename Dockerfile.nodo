@@ -1,0 +1,21 @@
+FROM rust:latest AS builder
+
+WORKDIR /app
+
+COPY redis-node ./redis-node
+COPY shared ./shared
+COPY logger ./logger
+
+WORKDIR /app/redis-node
+RUN cargo build --release --bin redis_node
+
+FROM debian:bookworm-slim
+
+WORKDIR /app
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/redis-node/target/release/redis_node .
+COPY redis-node/config-docker /config
+COPY redis-node/config-docker/redis.conf /app/redis-node/config/redis.conf
+
+CMD ["./redis_node", "/config/redis1.conf"]

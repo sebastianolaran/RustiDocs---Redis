@@ -1,0 +1,10 @@
+[package]
+name = "control-persistence-service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+shared = { path = "../shared"}
+
+rustls = { version = "0.20" }
+rustls-pemfile = "1.0"

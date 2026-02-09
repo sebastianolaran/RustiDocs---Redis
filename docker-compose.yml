@@ -1,0 +1,151 @@
+version: "3.8"
+
+networks:
+  cluster:
+    driver: bridge
+
+services:
+  control-persistence:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservicio-control
+    container_name: control-persistence-service
+    networks:
+      - cluster
+
+  ia-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservicio-ia
+    container_name: ia-service
+    networks:
+      - cluster
+
+  nodo1:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo1
+    command: ["./redis_node", "/config/redis1.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7878:7878"
+      - "17878:17878"
+    networks:
+      - cluster
+
+  nodo2:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo2
+    command: ["./redis_node", "/config/redis2.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7879:7879"
+      - "17879:17879"
+    networks:
+      - cluster
+
+  nodo3:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo3
+    command: ["./redis_node", "/config/redis3.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7880:7880"
+      - "17880:17880"
+    networks:
+      - cluster
+
+  nodo4:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo4
+    command: ["./redis_node", "/config/redis4.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7881:7881"
+      - "17881:17881"
+    networks:
+      - cluster
+
+  nodo5:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo5
+    command: ["./redis_node", "/config/redis5.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7882:7882"
+      - "17882:17882"
+    networks:
+      - cluster
+
+  nodo6:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo6
+    command: ["./redis_node", "/config/redis6.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7883:7883"
+      - "17883:17883"
+    networks:
+      - cluster
+
+  nodo7:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo7
+    command: ["./redis_node", "/config/redis7.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7884:7884"
+      - "17884:17884"
+    networks:
+      - cluster
+
+  nodo8:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo8
+    command: ["./redis_node", "/config/redis8.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7885:7885"
+      - "17885:17885"
+    networks:
+      - cluster
+
+  nodo9:
+    build:
+      dockerfile: Dockerfile.nodo
+      context: .
+    container_name: nodo9
+    command: ["./redis_node", "/config/redis9.conf"]
+    volumes:
+      - redis-aof:/app/redis-node/aof
+    ports:
+      - "7886:7886"
+      - "17886:17886"
+    networks:
+      - cluster
+
+volumes:
+  redis-aof:

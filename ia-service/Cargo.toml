@@ -1,0 +1,11 @@
+[package]
+name = "ia-service"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+shared = { path = "../shared"}
+cliente-ia = { path = "../cliente-ia"}
+
+rustls = { version = "0.20" }
+rustls-pemfile = "1.0"
