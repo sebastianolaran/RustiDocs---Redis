@@ -63,3 +63,7 @@ cargo test
 # Informe
 
 https://www.overleaf.com/project/684f3ea270b14c3bcace0366
+
+# Consigna
+
+https://taller-1-fiuba-rust.github.io/proyecto/25C1/proyecto.html
